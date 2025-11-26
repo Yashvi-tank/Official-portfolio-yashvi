@@ -68,11 +68,21 @@ const TRANSLATIONS = {
     extraCurricular: {
       title: "Extra Curricular",
       subtitle: "Beyond Code",
-      role: "Cashier (Part-Time)",
-      company: "Intermarché",
-      date: "2023 - Present",
-      desc: "Developed strong transferable skills including customer service excellence, efficient teamwork under pressure, and stress management in a fast-paced retail environment.",
-      badge: "Soft Skills"
+      badge: "Soft Skills",
+      items: [
+        {
+          role: "Cashier (Part-Time)",
+          company: "Intermarché",
+          date: "2023 - Present",
+          desc: "Developed strong transferable skills including customer service excellence, efficient teamwork under pressure, and stress management in a fast-paced retail environment."
+        },
+        {
+          role: "Freelance Consultant",
+          company: "MyCalculus Visa Services - Gujarat, India",
+          date: "2022 - 2023",
+          desc: "Freelance consultant at MyCalculus Visa Services, managing social media presence and assisting with visa applications — handling client communication, documentation, and timely submissions with accuracy and professionalism."
+        }
+      ]
     },
     projects: {
       title: "Projects",
@@ -137,11 +147,21 @@ const TRANSLATIONS = {
     extraCurricular: {
       title: "Extra-Scolaire",
       subtitle: "Au-delà du Code",
-      role: "Hôtesse de Caisse (Temps Partiel)",
-      company: "Intermarché",
-      date: "2023 - Présent",
-      desc: "Développement de compétences transversales solides, notamment l'excellence du service client, le travail d'équipe efficace sous pression et la gestion du stress dans un environnement de vente au détail rapide.",
-      badge: "Compétences Humaines"
+      badge: "Compétences Humaines",
+      items: [
+        {
+          role: "Hôtesse de Caisse (Temps Partiel)",
+          company: "Intermarché",
+          date: "2023 - Présent",
+          desc: "Développement de compétences transversales solides, notamment l'excellence du service client, le travail d'équipe efficace sous pression et la gestion du stress dans un environnement de vente au détail rapide."
+        },
+        {
+          role: "Consultante Freelance",
+          company: "MyCalculus Visa Services - Gujarat, Inde",
+          date: "2022 - 2023",
+          desc: "Consultante freelance chez MyCalculus Visa Services, gestion de la présence sur les réseaux sociaux et assistance aux demandes de visa — gestion de la communication client, de la documentation et des soumissions dans les délais avec précision et professionnalisme."
+        }
+      ]
     },
     projects: {
       title: "Projets",
@@ -740,35 +760,37 @@ const Skills = ({ t }) => {
       <IconSphere />
 
       {/* Extra Curricular Section - Visually Distinct */}
-      <div className="max-w-4xl mx-auto mt-12 transform hover:scale-[1.02] transition-transform duration-500">
-        <div className="relative p-8 rounded-3xl bg-gradient-to-r from-cyan-900/20 to-purple-900/20 border border-white/10 overflow-hidden group hover:border-cyan-500/30 transition-colors">
-          <div className="absolute top-0 right-0 p-4 opacity-20 group-hover:opacity-40 transition-opacity">
-            <Heart size={100} />
-          </div>
-
-          <div className="relative z-10 flex flex-col md:flex-row gap-8 items-center">
-            <div className="flex-shrink-0 p-6 bg-white/10 rounded-full group-hover:scale-110 transition-transform">
-              <User size={32} className="text-cyan-400" />
+      <div className="max-w-4xl mx-auto mt-12 grid gap-6">
+        {t.extraCurricular.items.map((item, index) => (
+          <div key={index} className="relative p-8 rounded-3xl bg-gradient-to-r from-cyan-900/20 to-purple-900/20 border border-white/10 overflow-hidden group hover:border-cyan-500/30 transition-colors transform hover:scale-[1.02] duration-500">
+            <div className="absolute top-0 right-0 p-4 opacity-20 group-hover:opacity-40 transition-opacity">
+              <Heart size={100} />
             </div>
 
-            <div className="flex-grow text-center md:text-left">
-              <div className="flex flex-col md:flex-row items-center gap-4 mb-2">
-                <h3 className="text-2xl font-bold">{t.extraCurricular.title}</h3>
-                <span className="px-3 py-1 rounded-full bg-purple-500/20 text-purple-400 text-xs font-bold border border-purple-500/30">
-                  {t.extraCurricular.badge}
-                </span>
+            <div className="relative z-10 flex flex-col md:flex-row gap-8 items-center">
+              <div className="flex-shrink-0 p-6 bg-white/10 rounded-full group-hover:scale-110 transition-transform">
+                <User size={32} className="text-cyan-400" />
               </div>
 
-              <h4 className="text-xl font-medium text-white mb-1">{t.extraCurricular.role}</h4>
-              <div className="flex items-center justify-center md:justify-start gap-4 text-sm text-gray-400 mb-4">
-                <span className="flex items-center gap-1"><Briefcase size={14} /> {t.extraCurricular.company}</span>
-                <span className="flex items-center gap-1"><Calendar size={14} /> {t.extraCurricular.date}</span>
-              </div>
+              <div className="flex-grow text-center md:text-left">
+                <div className="flex flex-col md:flex-row items-center gap-4 mb-2">
+                  <h3 className="text-2xl font-bold">{t.extraCurricular.title}</h3>
+                  <span className="px-3 py-1 rounded-full bg-purple-500/20 text-purple-400 text-xs font-bold border border-purple-500/30">
+                    {t.extraCurricular.badge}
+                  </span>
+                </div>
 
-              <p className="text-gray-300 italic">"{t.extraCurricular.desc}"</p>
+                <h4 className="text-xl font-medium text-white mb-1">{item.role}</h4>
+                <div className="flex items-center justify-center md:justify-start gap-4 text-sm text-gray-400 mb-4">
+                  <span className="flex items-center gap-1"><Briefcase size={14} /> {item.company}</span>
+                  <span className="flex items-center gap-1"><Calendar size={14} /> {item.date}</span>
+                </div>
+
+                <p className="text-gray-300 italic">"{item.desc}"</p>
+              </div>
             </div>
           </div>
-        </div>
+        ))}
       </div>
     </section>
   );
@@ -1245,7 +1267,7 @@ const Footer = () => {
 
       <div className="flex justify-center gap-6 mb-8">
         <a href="https://github.com/Yashvi-tank" target="_blank" rel="noreferrer" className="p-3 bg-white/5 rounded-xl hover:bg-white/10 transition-colors"><Github size={20} /></a>
-        <a href="https://www.linkedin.com/in/yashvi-tank-672522261/" target="_blank" rel="noreferrer" className="p-3 bg-white/5 rounded-xl hover:bg-white/10 transition-colors"><Linkedin size={20} /></a>
+        <a href="https://www.linkedin.com/in/yashvi-tank-247bb2230" target="_blank" rel="noreferrer" className="p-3 bg-white/5 rounded-xl hover:bg-white/10 transition-colors"><Linkedin size={20} /></a>
       </div>
 
       <div className="text-gray-500 text-sm">
